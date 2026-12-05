@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { SITE } from "@/lib/site";
 
 /** Empty reserved space where Google AdSense units can be placed later. */
 export function AdSlot({ label = "Advertisement" }: { label?: string }) {
@@ -20,6 +21,7 @@ export function PageShell({ title, intro, children }: { title: string; intro?: s
 }
 
 export function seo(title: string, description: string, path: string, type = "website") {
+  const url = SITE.url + (path === "/" ? "/" : path);
   return {
     meta: [
       { title },
@@ -27,11 +29,11 @@ export function seo(title: string, description: string, path: string, type = "we
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: type },
-      { property: "og:url", content: path },
+      { property: "og:url", content: url },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
-    links: [{ rel: "canonical", href: path }],
+    links: [{ rel: "canonical", href: url }],
   };
 }

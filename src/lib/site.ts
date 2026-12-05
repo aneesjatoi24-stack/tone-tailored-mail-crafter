@@ -3,7 +3,7 @@ export const SITE = {
   name: "MailCraft AI",
   tagline: "Write Professional Emails in Seconds",
   email: "contact@yourdomain.com",
-  url: "https://yourdomain.com",
+  url: "https://www.mailcraft.online",
   // Paste your Google Analytics 4 measurement ID (e.g. "G-XXXXXXX") to enable analytics after cookie consent.
   gaId: "",
   // Paste your Google Search Console verification code (the content value only).
