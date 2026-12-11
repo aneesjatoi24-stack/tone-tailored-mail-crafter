@@ -15,7 +15,6 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SitemapRouteImport } from './routes/sitemap'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -52,11 +51,6 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
 const SitemapRoute = SitemapRouteImport.update({
   id: '/sitemap',
   path: '/sitemap',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -104,7 +98,6 @@ export interface FileRoutesByFullPath {
   '/disclaimer': typeof DisclaimerRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap': typeof SitemapRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/tools/email-signature-generator': typeof ToolsEmailSignatureGeneratorRoute
@@ -120,7 +113,6 @@ export interface FileRoutesByTo {
   '/disclaimer': typeof DisclaimerRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap': typeof SitemapRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/tools/email-signature-generator': typeof ToolsEmailSignatureGeneratorRoute
@@ -130,14 +122,13 @@ export interface FileRoutesByTo {
   '/tools': typeof ToolsIndexRoute
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
+  _root_: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap': typeof SitemapRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/tools/email-signature-generator': typeof ToolsEmailSignatureGeneratorRoute
@@ -155,7 +146,6 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/privacy-policy'
     | '/sitemap'
-    | '/sitemap.xml'
     | '/terms'
     | '/blog/$slug'
     | '/tools/email-signature-generator'
@@ -171,7 +161,6 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/privacy-policy'
     | '/sitemap'
-    | '/sitemap.xml'
     | '/terms'
     | '/blog/$slug'
     | '/tools/email-signature-generator'
@@ -180,14 +169,13 @@ export interface FileRouteTypes {
     | '/blog'
     | '/tools'
   id:
-    | '__root__'
+    | '_root_'
     | '/'
     | '/about'
     | '/contact'
     | '/disclaimer'
     | '/privacy-policy'
     | '/sitemap'
-    | '/sitemap.xml'
     | '/terms'
     | '/blog/$slug'
     | '/tools/email-signature-generator'
@@ -204,7 +192,6 @@ export interface RootRouteChildren {
   DisclaimerRoute: typeof DisclaimerRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SitemapRoute: typeof SitemapRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ToolsEmailSignatureGeneratorRoute: typeof ToolsEmailSignatureGeneratorRoute
@@ -256,13 +243,6 @@ declare module '@tanstack/react-router' {
       path: '/sitemap'
       fullPath: '/sitemap'
       preLoaderRoute: typeof SitemapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -324,7 +304,6 @@ const rootRouteChildren: RootRouteChildren = {
   DisclaimerRoute: DisclaimerRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SitemapRoute: SitemapRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   BlogSlugRoute: BlogSlugRoute,
   ToolsEmailSignatureGeneratorRoute: ToolsEmailSignatureGeneratorRoute,
