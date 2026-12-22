@@ -30,8 +30,8 @@ function extractText(res: unknown): string {
 async function callGemini(apiKey: string, instructions: string, input: string): Promise<{ text?: string; error?: string }> {
   try {
     const cleanKey = apiKey.trim();
-    // Using gemini-1.5-flash for stable production usage on Google AI Studio keys
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${cleanKey}`;
+    // Using current Google AI Studio model: gemini-2.5-flash
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${cleanKey}`;
     
     const response = await fetch(url, {
       method: "POST",
@@ -60,7 +60,7 @@ async function callGemini(apiKey: string, instructions: string, input: string): 
           return { error: `Gemini API Error: ${errorMsg}` };
         }
       } catch {
-        // fallback to status
+        // fallback
       }
       return { error: `Gemini service returned error (${response.status}). Please verify your GEMINI_API_KEY.` };
     }
