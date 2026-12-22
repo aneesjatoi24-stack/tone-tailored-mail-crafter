@@ -30,8 +30,8 @@ function extractText(res: unknown): string {
 async function callGemini(apiKey: string, instructions: string, input: string): Promise<{ text?: string; error?: string }> {
   try {
     const cleanKey = apiKey.trim();
-    // Using current Google AI Studio model: gemini-2.5-flash
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${cleanKey}`;
+    // Google AI Studio active model recommended by Google
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${cleanKey}`;
     
     const response = await fetch(url, {
       method: "POST",
